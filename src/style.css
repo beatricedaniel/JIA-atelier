@@ -1,0 +1,16 @@
+/* Surcharges légères — l'essentiel du style vient du DSFR. */
+
+/* Dégradé chaud discret pour le hero (reste lisible, contrastes préservés). */
+.heat-hero {
+  background: linear-gradient(180deg, var(--background-alt-orange-terre-battue, #fef4f2) 0%, transparent 100%);
+}
+
+/* Sections alternées sur fond gris DSFR. */
+.heat-section--grey {
+  background-color: var(--background-alt-grey, #f6f6f6);
+}
+
+/* Les tuiles de gestes gardent une hauteur homogène dans la grille. */
+#gestes .fr-tile {
+  height: 100%;
+}

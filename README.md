@@ -1,49 +1,126 @@
-# Guide GO — atelier JIA  (⚠️ à supprimer avant de lancer l'atelier)
+# Fortes Chaleurs & Canicules — Spécification produit (MVP)
 
-Mode d'emploi de la **GO** (la personne qui opère Claude Code pour le groupe).
-**Supprime ce `README.md` avant de commencer** : l'étape 1 écrira la spec produit à sa place.
+> Produit numérique de prévention des fortes chaleurs, porté par la **DGS** avec l'appui de la **DNUM (Studio Produit)**. Cette spec dérive directement de la recherche utilisateur (`recherche_utilisateur/`) : 17 entretiens, 347 réponses questionnaire, 6 tests, benchmark 4 pays.
 
-## L'atelier en deux mots
+**Statut :** spec MVP pour l'atelier — périmètre volontairement resserré.
+**Date :** 12 juin 2026.
 
-À partir de l'intrant `recherche_utilisateur/`, on déroule en live avec Claude :
-**retours terrain → spec → maquette → board → tâches → code (PR) → doc.**
-But : que les participants **comprennent comment déléguer une partie de leur métier à l'IA** et sachent le refaire. Le prompt reste visible et expliqué à chaque étape — c'est ça, la leçon.
+---
 
-## Pré-requis (poste GO)
+## 1. Vision produit
 
-- Claude Code connecté, lancé en **mode AUTO** (auto-accept) pour ne pas être coupé par les permissions.
-- **`gh`** authentifié avec le scope **`project`** : `gh auth refresh -s project`.
-- **pnpm** installé.
-- Le MCP `dsfr` se charge seul via `.mcp.json` (`npx dsfr-mcp`).
+**Aujourd'hui, l'information officielle de prévention canicule existe mais n'atteint pas sa cible.** Le site actuel (2022) est méconnu, daté, jugé peu fiable, mal adapté au mobile. Pendant ce temps, les citoyens se rabattent sur les applis météo et les réseaux sociaux, et les populations les plus vulnérables restent hors de portée du numérique.
 
-## Setup avant l'atelier (≈ 5 min)
+> *« Un site du gouvernement sur la canicule ? Non, je ne savais même pas que ça existait. »* — Participante, 34 ans, Lyon
+> *« Si je tombe sur un site comme ça, je me dis que le sujet n'est pas pris au sérieux. Je ferme. »* — Participante, 41 ans, Nanterre
 
-1. **Forker** ce repo sur ton compte (le repo source doit être public).
-2. **Cloner** ton fork.
-3. **Activer les Issues** sur ton fork — désactivées par défaut sur un fork :
-   `gh repo edit <ton-compte>/JIA-atelier --enable-issues`.
-4. **Créer ton board** GitHub Projects, **nom unique** (ex. `TerriTest — <ton-handle>`) — un Project est lié au compte, pas au repo, donc chacun crée le sien.
-5. **Supprimer ce `README.md`**.
+**Notre pari :** un produit **mobile-first, conforme DSFR, accessible**, qui transforme une information générique et passive en un parcours **localisé, personnalisé et actionnable** — et qui outille aussi les **relais humains** (aidants, professionnels) qui touchent les plus fragiles.
 
-## Déroulé — les 6 étapes
+**Proposition de valeur en une phrase :**
+> *« Il fait 38° chez toi : voilà ton niveau de risque, ce que tu peux faire maintenant, et où aller au frais près de toi. »*
 
-Les prompts sont des points de départ : co-écris-les avec le groupe, montre le geste.
+---
 
-1. **Spec** — « Lis `recherche_utilisateur/` et rédige la spec produit dans `README.md` : vision, problème (verbatims), objectifs, features, KPI, périmètre client-only. Va à l'essentiel. »
-2. **Maquette** — dans **Claude Design** : générer la maquette DSFR depuis la spec, puis **copier les fichiers dans `maquette/`**.
-3. **Board** — « Crée dans mon board GitHub Projects les tickets des features, **ordonnés et priorisés** (le socle d'abord, la mesure en dernier). Reste simple : une page = quelques tickets, **pas d'épics**. »
-4. **Tâches techniques** — « Décline en tâches concrètes : la landing + un test E2E du parcours simulateur. »
-5. **Code** — « Implémente le ticket [n] en **Vite vanilla + DSFR de base** (markup via le MCP `dsfr`), d'après la maquette. Pas de re-planification. Puis ouvre une PR via `gh`. »
-6. **Doc** — « Lis `gh pr diff`, rédige le CHANGELOG et mets à jour le README. »
+## 2. Problème — ce que dit le terrain
 
-## Règles
+| # | Enseignement | Donnée clé |
+|---|--------------|-----------|
+| F1 | L'information officielle est **invisible** | 64 % ignorent qu'un site .gouv existe ; 89 % passent par les applis météo |
+| F2 | Le site actuel **n'inspire pas confiance** | 5/6 testeurs le jugent « vieux » ; liens cassés, mobile inadapté |
+| F3 | Le besoin n°1 est la **localisation** | 78 % veulent une info à l'échelle ville/quartier ; 71 % réclament un annuaire de lieux frais |
+| F4 | Les **vulnérables** sont les plus éloignés du numérique | Le levier, ce sont les **relais** (aidants, CCAS, voisins) |
+| F5 | Les gestes sont **connus mais pas appliqués** | 91 % les connaissent, 34 % seulement les appliquent → besoin de contexte/action |
+| F6 | L'**auto-diagnostic** suscite un fort intérêt | 58 % le placent dans leur top 3 — pour soi ou pour convaincre un proche |
 
-- **Pas de plan mode**, pas de « je fais un plan d'abord » : on va droit à l'artefact.
-- Le **prompt reste visible** : les participants doivent voir le geste pour le reproduire.
-- Stack : **Vite vanilla + pnpm + DSFR de base** (markup via MCP `dsfr`), **pas de react-dsfr**, landing **100 % client**.
+**Personas porteurs :** Nadia (36, parent urbain), Michel (72, retraité en déni), Sophie (48, auxiliaire de vie / relais), Karim (31, chef de chantier BTP).
 
-## Pièges connus (repérés en répétition)
+---
 
-- Fork → **Issues désactivées** par défaut → les activer.
-- **Projects liés au compte**, pas au repo → créer son board, nom unique.
-- `gh` doit avoir le scope **`project`**.
+## 3. Objectifs & indicateurs (KPI)
+
+| Objectif | KPI cible (post-lancement) |
+|----------|----------------------------|
+| Rendre l'info **trouvable et crédible** | Taux de rebond < 50 % (vs > 70 % aujourd'hui), conformité DSFR + RGAA AA |
+| **Faire passer à l'action** | ≥ 30 % des visiteurs complètent l'auto-diagnostic |
+| **Personnaliser** la réponse | ≥ 50 % des diagnostics aboutissent à l'affichage de recommandations adaptées |
+| **Capter** pour réengager | ≥ 8 % d'inscriptions à une alerte/lettre d'info parmi les diagnostiqués |
+| **Outiller les relais** | ≥ 1 fiche réflexe consultée / téléchargée par session « aidant » |
+
+---
+
+## 4. Fonctionnalités
+
+### 4.1 Dans le périmètre du MVP (atelier — 100 % client)
+
+1. **Landing mobile-first DSFR** — hero clair, niveau de message « que faire maintenant », réassurance institutionnelle, accroche vers l'auto-diagnostic. *(F1, F2)*
+2. **Auto-diagnostic de vulnérabilité** — questionnaire court (âge, logement, isolement, pathologies, activité/exposition) → **score de risque** calculé **côté client**. *(F6)*
+3. **Recommandations personnalisées** — à l'issue du diagnostic, gestes prioritaires adaptés au profil et au contexte (« appartement sous les toits », « travail en extérieur »…). *(F5, F6)*
+4. **Gestes de prévention contextualisés** — bloc de fiches actionnables (pictogrammes, langage clair). *(F5)*
+5. **Espace relais / aidant** — fiche réflexe + checklist canicule, imprimable/partageable. *(F4)*
+6. **Capture d'intérêt** — formulaire e-mail front (alerte locale / lettre d'info), envoi simulé pour la démo. *(KPI réengagement)*
+
+### 4.2 Hors périmètre de l'atelier (mentionné, pas construit)
+
+- Carte de vigilance **temps réel** (API Météo-France) et prévisions hyperlocales.
+- **Annuaire géolocalisé** de lieux rafraîchis (données collectivités/ARS).
+- Parcours multilingues (anglais, arabe, turc), contenus FALC.
+- Espace territoire, matching/logistique, mesure d'audience serveur (Matomo réel).
+
+> Ces briques sont la cible produit complète mais nécessitent API, données et back-end — hors slice atelier.
+
+---
+
+## 5. Parcours principal (slice atelier)
+
+```
+Landing (accroche localisée + réassurance)
+   └─► Auto-diagnostic (5–7 questions, client)
+          └─► Score de risque (faible / modéré / élevé)
+                 └─► Recommandations personnalisées + gestes
+                        └─► Capture e-mail (alerte locale)  ─┐
+                        └─► Accès espace relais / fiche réflexe ┘
+```
+
+---
+
+## 6. Exigences transverses (non négociables)
+
+- **Mobile-first** : 72 % des répondants consulteraient sur smartphone.
+- **DSFR natif** : markup `fr-*`, CSS et JS du DSFR — récupérés via le **MCP `dsfr`**, jamais inventés.
+- **Accessibilité RGAA AA** : contraste, navigation clavier, langage clair, pictogrammes.
+- **Qualité technique** : zéro lien cassé, performance, code lisible — la crédibilité en dépend (F2).
+
+---
+
+## 7. Stack technique (étape code)
+
+Landing **client-only, sans React** :
+
+- **Vite** (template vanilla) + **pnpm**.
+- **DSFR de base** (markup `fr-*`, CSS/JS DSFR) via le MCP `dsfr`.
+- Logique du simulateur d'éligibilité **en JS vanilla** côté client.
+
+```
+index.html          # page unique, markup DSFR (fr-*)
+src/
+  main.js           # point d'entrée JS, logique du simulateur
+  style.css         # surcharges légères
+public/             # assets statiques
+```
+
+```bash
+pnpm install   # dépendances
+pnpm dev       # serveur de dev (hot-reload)
+pnpm build     # build de production → dist/
+pnpm preview   # prévisualiser le build
+```
+
+---
+
+## 8. Suite
+
+Maquette (Claude Design) → board GitHub Projects (tickets priorisés) → tâches techniques → code (PR) → doc & changelog. La maquette sera déposée dans `maquette/` ; la landing s'alignera dessus.
+
+---
+
+*Spec dérivée de `recherche_utilisateur/` — Document de travail atelier JIA.*
